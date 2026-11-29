@@ -7,8 +7,10 @@ import { Maple } from '../components/art'
 import { Ren } from '../components/art'
 import { Mochi } from '../components/art'
 import { Kuro } from '../components/art'
-import { characters, finale, type CharacterName } from '../content'
+import { characters, finale, whatsappNumber, type CharacterName } from '../content'
 import type { ChapterProps } from './types'
+
+const chatLink = whatsappNumber ? `https://wa.me/${whatsappNumber}` : undefined
 
 const CAST: Array<{ who: CharacterName; Art: ComponentType; place: string }> = [
   { who: 'maple', Art: Maple, place: 'w-[21%] z-10' },
@@ -107,8 +109,8 @@ export default function Finale({ instant }: ChapterProps) {
           {finale.ready}
         </motion.p>
         <motion.div {...rise(7)} className="mt-6">
-          {/* Nothing is sent or recorded. It only offers a kind reply. */}
-          <ElegantButton tone="light" onClick={() => setAnswered(true)}>{finale.button}</ElegantButton>
+          {/* A tap opens the WhatsApp chat. No message is written or sent for him. */}
+          <ElegantButton tone="light" href={chatLink} onClick={() => setAnswered(true)}>{finale.button}</ElegantButton>
         </motion.div>
         <p className="mt-3 min-h-10 font-hand text-lg text-[#EBD29B]" role="status">
           {answered && (

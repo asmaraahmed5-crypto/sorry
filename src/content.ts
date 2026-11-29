@@ -178,4 +178,10 @@ export const finale = {
   reply: 'No rush. Take your time.',
 }
 
+/**
+ * "Let's talk" opens this WhatsApp chat. Country code and number, digits only.
+ * Leave it empty to show only the reply, without opening anything.
+ */
+export const whatsappNumber = '923368055263'
+
 export const footer = 'Made with a little thought, a lot of memories and genuine care.'

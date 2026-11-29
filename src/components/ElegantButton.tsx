@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 interface Props {
   children: ReactNode
   onClick: () => void
+  /** With an address, the button is a real link that opens in a new tab. */
+  href?: string
   disabled?: boolean
   /** `light` is for the night-time scenes. */
   tone?: 'dark' | 'light'
@@ -21,15 +23,15 @@ const STYLES = {
   },
 }
 
-export default function ElegantButton({ children, onClick, disabled, tone = 'dark', quiet = false }: Props) {
+export default function ElegantButton({ children, onClick, href, disabled, tone = 'dark', quiet = false }: Props) {
+  const Tag = href ? 'a' : 'button'
   return (
-    <button
-      type="button"
+    <Tag
+      {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' as const, disabled })}
       onClick={onClick}
-      disabled={disabled}
       className={`relative inline-flex min-h-[3.25rem] cursor-pointer touch-manipulation items-center justify-center rounded-full px-8 py-3 font-serif text-[0.95rem] font-medium tracking-wide transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${STYLES[tone][quiet ? 'quiet' : 'solid']}`}
     >
       <span className="relative inline-flex items-center gap-3">{children}</span>
-    </button>
+    </Tag>
   )
 }
