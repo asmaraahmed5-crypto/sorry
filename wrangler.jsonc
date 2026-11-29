@@ -1,0 +1,10 @@
+// Cloudflare Workers: serves the built site as static files (no server code).
+// Deploying publishes the site: run `npm run build`, then `npx wrangler deploy`.
+{
+  // This name becomes part of the public web address.
+  "name": "before-we-let-go-of-the-chapter",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist"
+  }
+}

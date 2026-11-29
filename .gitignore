@@ -4,3 +4,4 @@ dist
 previous-version*/
 .claude/
 .env*
+.wrangler/
